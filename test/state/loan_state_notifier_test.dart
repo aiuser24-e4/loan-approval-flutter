@@ -44,8 +44,9 @@ void main() {
         reason: 'Good credit score',
       );
 
-      when(mockLoanService.evaluate(request))
-          .thenAnswer((_) async => mockDecision);
+      when(
+        mockLoanService.evaluate(request),
+      ).thenAnswer((_) async => mockDecision);
 
       // Start the evaluation
       final evaluateFuture = notifier.evaluate(request);
@@ -76,8 +77,9 @@ void main() {
         reason: 'Good credit score',
       );
 
-      when(mockLoanService.evaluate(request))
-          .thenAnswer((_) async => mockDecision);
+      when(
+        mockLoanService.evaluate(request),
+      ).thenAnswer((_) async => mockDecision);
 
       await notifier.evaluate(request);
 
@@ -96,8 +98,9 @@ void main() {
         employmentStatus: 'SALARIED',
       );
 
-      when(mockLoanService.evaluate(request))
-          .thenThrow(Exception('Network error'));
+      when(
+        mockLoanService.evaluate(request),
+      ).thenThrow(Exception('Network error'));
 
       await notifier.evaluate(request);
 
@@ -122,8 +125,9 @@ void main() {
         reason: 'Excellent credit score',
       );
 
-      when(mockLoanService.evaluate(request))
-          .thenAnswer((_) async => mockDecision);
+      when(
+        mockLoanService.evaluate(request),
+      ).thenAnswer((_) async => mockDecision);
 
       await notifier.evaluate(request);
 
@@ -148,8 +152,9 @@ void main() {
         reason: 'Good credit score',
       );
 
-      when(mockLoanService.evaluate(request))
-          .thenAnswer((_) async => mockDecision);
+      when(
+        mockLoanService.evaluate(request),
+      ).thenAnswer((_) async => mockDecision);
 
       var notifyCount = 0;
       notifier.addListener(() {

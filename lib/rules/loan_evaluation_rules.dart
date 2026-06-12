@@ -42,7 +42,8 @@ class LoanEvaluationRules {
         applicantId: request.applicantId,
         status: 'REJECTED',
         interestRate: null,
-        reason: 'Credit score is below minimum threshold (600). Please improve your credit score.',
+        reason:
+            'Credit score is below minimum threshold (600). Please improve your credit score.',
       );
     }
   }

@@ -4,7 +4,7 @@ import '../state/loan_state.dart';
 import '../services/loan_service.dart';
 
 /// Manages loan evaluation state using [ValueNotifier].
-/// 
+///
 /// Orchestrates the flow: validation → HTTP request → state update.
 /// Transitions through [LoanStateLoading], [LoanStateSuccess], or [LoanStateError].
 class LoanStateNotifier extends ValueNotifier<LoanState> {
