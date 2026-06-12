@@ -3,6 +3,7 @@ import 'package:flutter/foundation.dart';
 import 'package:http/http.dart' as http;
 import '../models/loan_decision.dart';
 import '../models/loan_request.dart';
+import '../rules/loan_evaluation_rules.dart';
 
 class LoanService {
   static const String _baseUrl = 'http://localhost:3001/api/loans';
@@ -56,5 +57,22 @@ class LoanService {
         .cast<Map<String, dynamic>>()
         .map(LoanDecision.fromJson)
         .toList();
+  }
+
+  /// Checks if a loan request is eligible based on local evaluation rules.
+  ///
+  /// This uses the [LoanEvaluationRules] to determine eligibility without
+  /// making an HTTP call. Returns true if the local evaluation results in
+  /// an APPROVED status.
+  ///
+  /// Parameters:
+  ///   - request: The [LoanRequest] to check
+  ///
+  /// Returns:
+  ///   true if the request is eligible (APPROVED), false otherwise
+  bool isEligible(LoanRequest request) {
+    final rules = const LoanEvaluationRules();
+    final decision = rules.evaluateLocally(request);
+    return decision.status == 'APPROVED';
   }
 }
