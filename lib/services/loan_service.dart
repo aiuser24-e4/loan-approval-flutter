@@ -7,8 +7,19 @@ import '../models/loan_request.dart';
 class LoanService {
   static const String _baseUrl = 'http://localhost:3001/api/loans';
 
+  /// Validates the given [request] and, if valid, calls the evaluation API.
+  ///
+  /// Returns a [LoanDecision] parsed from the API response. If validation
+  /// fails this method throws an [Exception] with a comma-separated list
+  /// of validation errors.
   Future<LoanDecision> evaluate(LoanRequest request) async {
     debugPrint('Evaluating loan for: ${request.applicantId}');
+
+    // Validate request before making the HTTP call.
+    final errors = request.validate();
+    if (errors.isNotEmpty) {
+      throw Exception(errors.join(', '));
+    }
 
     final response = await http.post(
       Uri.parse('$_baseUrl/evaluate'),
