@@ -1,36 +1,29 @@
-# AGENTS.md — loan-approval-flutter
+# AGENTS.md — loan-approval-flutter (root)
 
-## App Overview
-Flutter 3.x mobile and web application for retail banking loan approvals.
-Dart 3 with sound null safety enabled.
-Communicates with a REST backend at http://localhost:3001/api/loans.
+## Repository
+Single Flutter app (mobile + web) for loan approvals. Dart 3, sound null safety.
+
+### AGENTS.md Hierarchy
+When working with any file:
+- Identify all AGENTS.md files that apply to that file.
+- Apply instructions from the repository root AGENTS.md first.
+- Apply instructions from nested AGENTS.md files next.
+- If instructions conflict, the MOST SPECIFIC (nearest) AGENTS.md takes precedence.
+- A nested AGENTS.md may override, replace, or narrow rules from parent AGENTS.md files.
+
+When answering questions about a specific file, ALWAYS resolve instructions
+using the nearest applicable AGENTS.md.
+
+## Universal Rules
+- NEVER commit secrets or API keys — use --dart-define or secure config
+- NEVER debugPrint PII: applicant names, PAN numbers, mobile numbers, exact credit scores
+- Log business events at default level (no prefix).
+- Conventional Commits: feat:, fix:, chore:, docs:, refactor:
 
 ## Build Commands
-  flutter analyze               # static analysis
-  flutter test                  # unit and widget tests
-  flutter run -d chrome         # run in browser
-  flutter build web             # production web build
-  flutter build apk             # Android build
+flutter analyze
+flutter test
+flutter run -d chrome
 
-## Architecture Rules
-- UI: StatelessWidget and StatefulWidget with const constructors where possible.
-- State management: setState for local state, Provider or Riverpod for shared state.
-- Services: plain Dart classes, not widgets. No BuildContext in services.
-- Models: immutable classes with const constructors, fromJson factory, toJson method.
-- HTTP: use the http package. NEVER use dio unless explicitly requested.
-
-## Coding Standards
-- NEVER use print() — use debugPrint() from flutter/foundation.dart.
-- NEVER use dynamic type — use explicit types or generics.
-- All async methods must handle errors: try/catch or Future.catchError.
-- All HTTP calls: check statusCode before parsing body.
-- const constructors on all model classes that have only final fields.
-- Dart doc comments (///) on all public methods and classes.
-- fromJson and toJson on every model class that goes over the network.
-- Use named parameters for constructors with more than 2 parameters.
-
-## Domain
-- LoanRequest: applicantId, requestedAmount, creditScore, annualIncome, employmentStatus
-- LoanDecision: applicantId, status (APPROVED/REJECTED), interestRate (double?), reason
-- LoanDecision must have: const constructor, fromJson factory, toJson method
-- Employment Status: SALARIED | SELF_EMPLOYED | UNEMPLOYED | RETIRED
+## See Also
+- lib/services/AGENTS.md — service-layer specifics and logging override

@@ -36,7 +36,20 @@ class LoanService {
     }
 
     final json = jsonDecode(response.body) as Map<String, dynamic>;
-    return LoanDecision.fromJson(json);
+    final decision = LoanDecision.fromJson(json);
+
+    // Log the decision per lib/services/AGENTS.md
+    if (decision.status == 'REJECTED') {
+      debugPrint(
+        '[REJECTION] Loan rejected for ${decision.applicantId}: ${decision.reason}',
+      );
+    } else {
+      debugPrint(
+        'Loan decision for ${decision.applicantId}: ${decision.status}',
+      );
+    }
+
+    return decision;
   }
 
   Future<List<LoanDecision>> fetchLoanHistory(String applicantId) async {
